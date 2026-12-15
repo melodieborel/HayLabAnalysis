@@ -1,3 +1,4 @@
+albumentations==1.4.3
 anyio==4.6.2.post1
 argon2-cffi @ file:///home/conda/feedstock_root/build_artifacts/argon2-cffi_1692818318753/work
 argon2-cffi-bindings @ file:///D:/bld/argon2-cffi-bindings_1666850767990/work
@@ -13,17 +14,23 @@ Bottleneck @ file:///C:/b/abs_816hr2khp1/croot/bottleneck_1731058648110/work
 certifi==2024.8.30
 cffi @ file:///D:/bld/cffi_1671179520384/work
 charset-normalizer==3.4.0
+click==8.5.0
+cloudpickle==3.1.2
 colorama @ file:///home/conda/feedstock_root/build_artifacts/colorama_1666700638685/work
 comm @ file:///home/conda/feedstock_root/build_artifacts/comm_1710320294760/work
 contourpy==1.3.0
 cramjam==2.10.0
 cycler==0.12.1
 Cython==3.0.12
+dask==2026.8.0
+dask-jobqueue==0.9.0
 debugpy @ file:///C:/b/abs_c0y1fjipt2/croot/debugpy_1690906864587/work
 decorator @ file:///home/conda/feedstock_root/build_artifacts/decorator_1641555617451/work
-deeplabcut==2.3.11
+deeplabcut==3.0.0rc6
 defusedxml @ file:///home/conda/feedstock_root/build_artifacts/defusedxml_1615232257335/work
+distributed==2026.8.0
 dlclibrary==0.0.7
+einops==0.8.2
 entrypoints @ file:///home/conda/feedstock_root/build_artifacts/entrypoints_1643888246732/work
 ephyviewer==1.7.0
 et_xmlfile==2.0.0
@@ -35,12 +42,13 @@ filechooser==0.1.9
 filelock==3.17.0
 filterpy==1.4.5
 fonttools==4.54.1
+formulaic==1.2.2
 fqdn==1.5.1
 fsspec==2025.2.0
 h11==0.14.0
 h5py==3.14.0
-haylab-oscillation-models @ git+ssh://git@10.69.168.17/haygroup/ahay2025_machinelearning_oscillations_melodie.git@c828094c495bf1237a9d37fe7a4fb73193060208
-haylab-tools @ git+ssh://git@10.69.168.17/haygroup/haylab-tools.git@5652cd9c03790f024fb6c6ef64f4c1ba30ac1f0b
+haylab-oscillation-models @ git+ssh://git@10.69.168.17/haygroup/ahay2025_machinelearning_oscillations_melodie.git@eaf4e731bb7e657b578e38661612ba6a00be5527
+haylab-tools @ git+ssh://git@10.69.168.17/haygroup/haylab-tools.git@38d72061a3168987dcca251af945e5bf28931611
 hdmf==4.1.0
 httpcore==1.0.6
 httpx==0.27.2
@@ -51,6 +59,7 @@ imageio-ffmpeg==0.6.0
 imgaug==0.4.0
 importlib_metadata @ file:///home/conda/feedstock_root/build_artifacts/importlib-metadata_1726082825846/work
 importlib_resources @ file:///home/conda/feedstock_root/build_artifacts/importlib_resources_1725921340658/work
+interface_meta==2.0.1
 ipyfilechooser==0.6.0
 ipykernel @ file:///D:/bld/ipykernel_1719845595208/work
 ipympl==0.9.4
@@ -63,26 +72,29 @@ Jinja2 @ file:///home/conda/feedstock_root/build_artifacts/jinja2_1715127149914/
 joblib==1.4.2
 json5==0.9.25
 jsonpointer==3.0.0
-jsonschema @ file:///home/conda/feedstock_root/build_artifacts/jsonschema-meta_1669810440410/work
+jsonschema==4.23.0
 jsonschema-specifications==2024.10.1
 jupyter-contrib-core @ file:///home/conda/feedstock_root/build_artifacts/jupyter_contrib_core_1657548529421/work
 jupyter-contrib-nbextensions @ file:///home/conda/feedstock_root/build_artifacts/jupyter_contrib_nbextensions_1670068802953/work
-jupyter-events==0.10.0
+jupyter-events==0.12.1
 jupyter-highlight-selected-word @ file:///home/conda/feedstock_root/build_artifacts/jupyter_highlight_selected_word_1695322379939/work
 jupyter-latex-envs @ file:///home/conda/feedstock_root/build_artifacts/jupyter_latex_envs_1614852190293/work
 jupyter-lsp==2.2.5
 jupyter-nbextensions-configurator @ file:///home/conda/feedstock_root/build_artifacts/jupyter_nbextensions_configurator_1670793770953/work
+jupyter_builder==1.2.3
 jupyter_client @ file:///home/conda/feedstock_root/build_artifacts/jupyter_client_1726610684920/work
 jupyter_core @ file:///D:/bld/jupyter_core_1710257313664/work
-jupyter_server==2.14.2
+jupyter_server==2.21.1
 jupyter_server_terminals==0.5.3
-jupyterlab==4.2.5
+jupyterlab==4.6.4
 jupyterlab_pygments @ file:///home/conda/feedstock_root/build_artifacts/jupyterlab_pygments_1707149102966/work
-jupyterlab_server==2.27.3
+jupyterlab_server==2.28.1
 jupyterlab_widgets==3.0.13
 kiwisolver==1.4.7
+lark==1.3.1
 lazy_loader==0.4
 llvmlite==0.44.0
+locket==1.0.0
 lxml @ file:///C:/b/abs_0byi7jajph/croot/lxml_1715289521201/work
 markdown-it-py==3.0.0
 MarkupSafe @ file:///D:/bld/markupsafe_1674136013099/work
@@ -102,7 +114,7 @@ nbformat @ file:///home/conda/feedstock_root/build_artifacts/nbformat_1712238998
 neo==0.13.4
 nest_asyncio @ file:///home/conda/feedstock_root/build_artifacts/nest-asyncio_1705850609492/work
 networkx==3.4.2
-notebook @ file:///home/conda/feedstock_root/build_artifacts/notebook_1654636967533/work
+notebook==7.2.2
 notebook_shim==0.2.4
 numba==0.61.0
 numexpr==2.10.2
@@ -116,6 +128,7 @@ packaging @ file:///home/conda/feedstock_root/build_artifacts/packaging_17181894
 pandas==2.2.3
 pandocfilters @ file:///home/conda/feedstock_root/build_artifacts/pandocfilters_1631603243851/work
 parso @ file:///home/conda/feedstock_root/build_artifacts/parso_1712320355065/work
+partd==1.4.2
 patsy==1.0.1
 pickleshare @ file:///home/conda/feedstock_root/build_artifacts/pickleshare_1602536217715/work
 pillow==11.0.0
@@ -128,6 +141,7 @@ psutil @ file:///C:/ci_311_rebuilds/psutil_1679005906571/work
 pure_eval @ file:///home/conda/feedstock_root/build_artifacts/pure_eval_1721585709575/work
 py-cpuinfo==9.0.0
 pyarrow==10.0.1
+pycocotools==2.0.11
 pycparser @ file:///home/conda/feedstock_root/build_artifacts/pycparser_1711811537435/work
 Pygments @ file:///home/conda/feedstock_root/build_artifacts/pygments_1714846767233/work
 pynapple==0.9.2
@@ -152,10 +166,12 @@ referencing==0.35.1
 requests==2.32.3
 rfc3339-validator==0.1.4
 rfc3986-validator==0.1.1
+rfc3987-syntax==1.1.0
 rich==14.0.0
-rpds-py==0.20.1
+rpds-py==2026.9.1
 ruamel.yaml==0.18.10
 ruamel.yaml.clib==0.2.12
+safetensors==0.8.0
 scikit-image==0.25.2
 scikit-learn==1.6.1
 scipy==1.15.3
@@ -164,18 +180,23 @@ Send2Trash @ file:///D:/bld/send2trash_1712585174948/work
 shapely==2.0.7
 six @ file:///home/conda/feedstock_root/build_artifacts/six_1620240208055/work
 sniffio==1.3.1
+sortedcontainers==2.4.0
 soupsieve @ file:///home/conda/feedstock_root/build_artifacts/soupsieve_1693929250441/work
 ssqueezepy==0.6.6
 stack-data @ file:///home/conda/feedstock_root/build_artifacts/stack_data_1669632077133/work
-statsmodels==0.14.4
+statsmodels==0.15.0
 sympy==1.13.1
 tables==3.8.0
 tabulate==0.9.0
+tblib==3.2.2
 terminado @ file:///D:/bld/terminado_1710262761616/work
 threadpoolctl==3.5.0
 tifffile==2025.2.18
+timm==1.0.31
 tinycss2 @ file:///home/conda/feedstock_root/build_artifacts/tinycss2_1729802851396/work
+toolz==1.2.0
 torch==2.6.0
+torchvision==0.21.0
 tornado @ file:///D:/bld/tornado_1666788735597/work
 tqdm==4.67.1
 traitlets @ file:///home/conda/feedstock_root/build_artifacts/traitlets_1675110562325/work
@@ -189,6 +210,8 @@ webcolors==24.8.0
 webencodings @ file:///home/conda/feedstock_root/build_artifacts/webencodings_1694681268211/work
 websocket-client==1.8.0
 widgetsnbextension==4.0.13
+wrapt==2.5.2
 xarray==2024.10.0
+zict==3.0.0
 zipp @ file:///home/conda/feedstock_root/build_artifacts/zipp_1726248574750/work
 zmq==0.0.0
