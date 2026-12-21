@@ -7,8 +7,8 @@
 
 # Define the starting directory
 #START_DIR="/crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/OW/Allocentric_task/Training/2025_03_11/Cheeseboard/12_18_41/"#
-START_DIR="/crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/OW/Allocentric_task/"
-
+#START_DIR="/crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVi/Training/2026_12_08/SleepAfter/13_56_19/"
+START_DIR="/crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVe/Training/2026_12_08/SleepAfter/13_39_38/"
 
 echo "Searching for folders containing .avi files in '$START_DIR'..." 
 
@@ -55,7 +55,7 @@ for pathtofolder in $(find "$START_DIR" -type f -name "*.avi" -exec dirname {} \
         #srun --mem=80G --cpus-per-task=10 python /home/thea.michel/HayLabAnalysis/python/MINI_1_detect_units_remote.py #&>/dev/null
         
         #srun python /home/thea.michel/HayLabAnalysis/python/MINI_1_detect_units_remote.py #&>/dev/null
-        srun --partition=GPU --gres=gpu:1g.20gb:1 python /home/thea.michel/HayLabAnalysis/python/MINI_1_detect_units_remote.py #&>/dev/null
+        python /home/thea.michel/HayLabAnalysis/python/MINI_1_detect_units_remote.py #&>/dev/null
 
 
         # Check the exit status of srun

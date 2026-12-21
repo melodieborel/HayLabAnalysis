@@ -49,7 +49,16 @@ minian_path = "/home/thea.michel/minian/"
 print(minian_path)
 
 #dpath='/mnt/data/TheaM_minian/'
-dpath = "/mnt/data/crnldata/Aurelie/MiniscopeOE_data/L1NDNF_mice/OW/Allocentric_task/Training/2025_03_10/SleepAfter/"
+#dpath = "/mnt/data/crnldata/Aurelie/MiniscopeOE_data/L1NDNF_mice/OW/Allocentric_task/Training/2025_03_10/SleepAfter/"
+#mouse_name = [f for f in os.listdir(dpath) if os.path.isdir(os.path.join(dpath, f))]
+#mouse_name = mouse_name[0]
+#path_mouse = os.path.join(dpath, mouse_name)
+
+#session_name = [f for f in os.listdir(path_mouse) if os.path.isdir(os.path.join(path_mouse, f))]
+#session_name = session_name[0]
+#dpath = os.path.join(path_mouse, session_name)
+
+dpath = '/mnt/data/TheaM_minian/'
 mouse_name = [f for f in os.listdir(dpath) if os.path.isdir(os.path.join(dpath, f))]
 mouse_name = mouse_name[0]
 path_mouse = os.path.join(dpath, mouse_name)
@@ -71,14 +80,23 @@ param_save_minian = {
 }
 
 # Pre-processing Parameters#
+#param_load_videos = {
+    #"pattern": "[0-9]+\.avi$",
+    #"dtype": np.uint8,
+    #"downsample": dict(frame=1, height=1, width=1),
+    #"downsample_strategy": "subset",
+#}
+#param_denoise = {"method": "median", "ksize": 7} #5 #Default minian ={"method": "median", "ksize": 7}
+#param_background_removal = {"method": "tophat", "wnd": 25} #15 Default minian
+
 param_load_videos = {
     "pattern": "[0-9]+\.avi$",
-    "dtype": np.uint8,
-    "downsample": dict(frame=1, height=1, width=1),
-    "downsample_strategy": "subset",
+    "dtype": np.float32,                # float32, pas float (le filtre médian refuse float64)
+    "downsample": dict(frame=2, height=2, width=2),
+    "downsample_strategy": "mean",
 }
-param_denoise = {"method": "median", "ksize": 7} #5 #Default minian ={"method": "median", "ksize": 7}
-param_background_removal = {"method": "tophat", "wnd": 25} #15 Default minian
+param_denoise = {"method": "median", "ksize": 5}             # 5 maximum en float32
+param_background_removal = {"method": "tophat", "wnd": 15}   # la taille de l'image est divisée par 2
 
 # Motion Correction Parameters#
 subset_mc = None
@@ -89,21 +107,21 @@ param_seeds_init = {
     "wnd_size": 100, # 100, #Default minian = 1000 ( taille fenêtre temporelle petit = +sensible flash rapide mais +faux positifs)
     "method": "rolling", # (modalité de déplacement de la fenêtre temporelle : rolling ou step)
     "stp_size": 50, #50, #Default minian = 500 ( pas de déplacement de la fenetre temporelle en frames petit = +précis mais +lent)
-    "max_wnd": 20, #20,#generally 10 updated here to 20 to account for L1 wide dendritic trees #Default minian =15 ( nombre max de pixels détéctables pour éviter pixels instable ou bruités grand = +permissif pour dendrites étendues)
-    "diff_thres": 2.5, #3 ( seuil de détection des pics d'activité basé sur variation du signal petit = + sensible mais +faux positifs)
+    "max_wnd": 10, #20,#generally 10 updated here to 20 to account for L1 wide dendritic trees #Default minian =15 ( nombre max de pixels détéctables pour éviter pixels instable ou bruités grand = +permissif pour dendrites étendues)
+    "diff_thres": 1, #3 ( seuil de détection des pics d'activité basé sur variation du signal petit = + sensible mais +faux positifs)
 }
 param_pnr_refine = {"noise_freq": 0.06, "thres": 1}
 param_ks_refine = {"sig": 0.05}
-param_seeds_merge = {"thres_dist": 10, "thres_corr": 0.85, "noise_freq": 0.06} # à verifier 
-param_initialize = {"thres_corr": 0.85, "wnd": 10, "noise_freq": 0.06} # modif
-param_init_merge = {"thres_corr": 0.85} # à verifier 
+param_seeds_merge = {"thres_dist": 5, "thres_corr": 0.8, "noise_freq": 0.06} # à verifier 
+param_initialize = {"thres_corr": 0.8, "wnd": 5, "noise_freq": 0.06} # modif
+param_init_merge = {"thres_corr": 0.8} # à verifier 
 
 # CNMF Parameters#
 param_get_noise = {"noise_range": (0.06, 0.5)}
 param_first_spatial = {
-    "dl_wnd": 20, #15, #Default minian = 10 #the window size of the morphological dilation operation ( taille du noyau de dilatation morphologique grand = ROI +large)
+    "dl_wnd": 10, #15, #Default minian = 10 #the window size of the morphological dilation operation ( taille du noyau de dilatation morphologique grand = ROI +large)
     "sparse_penal": 0.005, #0.012, #Default minian =0.01 # the bigger, the smaller the ROI ( compacité des ROI grand = ROi +petit)
-    "size_thres": (40, 600), # range of area (number of non-zero pixels) of the spatial footprints that will be accepted #(1, None), (filtre sur la taille des ROI 75 rangs inférieurs et 600 supérieur définit une fourchette valide)
+    "size_thres": (10, 300), # range of area (number of non-zero pixels) of the spatial footprints that will be accepted #(1, None), (filtre sur la taille des ROI 75 rangs inférieurs et 600 supérieur définit une fourchette valide)
 }
 param_first_temporal = {
     "noise_freq": 0.06,
@@ -112,12 +130,12 @@ param_first_temporal = {
     "add_lag": 20,
     "jac_thres": 0.2, # mayba
 }
-param_first_merge = {"thres_corr": 0.85} # à verifier 
+param_first_merge = {"thres_corr": 0.8} # à verifier 
 
 param_second_spatial = {
-    "dl_wnd": 20,
+    "dl_wnd": 10,
     "sparse_penal": 0.005,
-    "size_thres": (40, 600),
+    "size_thres": (10, 300),
 }
 
 param_second_temporal = {
@@ -178,7 +196,28 @@ from minian.visualization import (
 
 ##################################
             # CLUSTER #
-##################################
+################################## 
+
+#start modif
+def _clear_encoding(x):
+    x = x.copy()
+    x.encoding = {}          # oublie le découpage zarr mémorisé -> save_minian peut réenregistrer
+    return x
+
+def safe_unit_merge(A, C, add_list=None, **kwargs):
+    """unit_merge qui ne plante pas quand aucune unit ne se chevauche."""
+    try:
+        if add_list is None:
+            return unit_merge(A, C, **kwargs)
+        return unit_merge(A, C, add_list, **kwargs)
+    except ValueError as e:
+        if "need at least one array" not in str(e):
+            raise
+        print("unit_merge: aucune unit ne se chevauche, rien a fusionner")
+        if add_list is None:
+            return _clear_encoding(A), _clear_encoding(C)
+        return _clear_encoding(A), _clear_encoding(C), [_clear_encoding(s) for s in add_list]
+    #end
 
 if __name__ == "__main__": # needed if dask client runned into a .py script    
 
@@ -324,7 +363,8 @@ if __name__ == "__main__": # needed if dask client runned into a .py script
     )
 
     # MERGE UNITS
-    A, C = unit_merge(A_init, C_init, **param_init_merge)
+    #A, C = unit_merge(A_init, C_init, **param_init_merge)
+    A, C = safe_unit_merge(A_init, C_init, **param_init_merge) # new one
     A = save_minian(A.rename("A"), intpath, overwrite=True)
     C = save_minian(C.rename("C"), intpath, overwrite=True)
     C_chk = save_minian(
@@ -406,7 +446,8 @@ if __name__ == "__main__": # needed if dask client runned into a .py script
     A = A.sel(unit_id=C.coords["unit_id"].values)
 
     # MERGE UNITS
-    A_mrg, C_mrg, [sig_mrg] = unit_merge(A, C, [C + b0 + c0], **param_first_merge)
+    # A_mrg, C_mrg, [sig_mrg] = unit_merge(A, C, [C + b0 + c0], **param_first_merge)
+    A_mrg, C_mrg, [sig_mrg] = safe_unit_merge(A, C, [C + b0 + c0], **param_first_merge) # new one
 
 
     A = save_minian(A_mrg.rename("A_mrg"), intpath, overwrite=True)
