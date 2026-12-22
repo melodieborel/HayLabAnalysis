@@ -121,7 +121,7 @@ param_get_noise = {"noise_range": (0.06, 0.5)}
 param_first_spatial = {
     "dl_wnd": 10, #15, #Default minian = 10 #the window size of the morphological dilation operation ( taille du noyau de dilatation morphologique grand = ROI +large)
     "sparse_penal": 0.005, #0.012, #Default minian =0.01 # the bigger, the smaller the ROI ( compacité des ROI grand = ROi +petit)
-    "size_thres": (10, 300), # range of area (number of non-zero pixels) of the spatial footprints that will be accepted #(1, None), (filtre sur la taille des ROI 75 rangs inférieurs et 600 supérieur définit une fourchette valide)
+    "size_thres": (10, None), # range of area (number of non-zero pixels) of the spatial footprints that will be accepted #(1, None), (filtre sur la taille des ROI 75 rangs inférieurs et 600 supérieur définit une fourchette valide)
 }
 param_first_temporal = {
     "noise_freq": 0.06,
@@ -135,7 +135,7 @@ param_first_merge = {"thres_corr": 0.8} # à verifier
 param_second_spatial = {
     "dl_wnd": 10,
     "sparse_penal": 0.005,
-    "size_thres": (10, 300),
+    "size_thres": (10, None),
 }
 
 param_second_temporal = {
@@ -241,7 +241,7 @@ if __name__ == "__main__": # needed if dask client runned into a .py script
         "walltime": "16:00:00",
         "log_directory": dpath,
         "job_extra_directives": [
-            "#SBATCH --gres=gpu:1g.20gb:1",  # Use MIG partition instead
+            "#SBATCH --gres=gpu:nvidia_a100_80gb_pcie_1g.10gb:1",  # Use MIG partition instead
             "#SBATCH --gpufreq=high",
             # Removed --exclusive=user (prevents efficient multi-job node sharing)
         ],

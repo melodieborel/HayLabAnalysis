@@ -1,0 +1,85 @@
+nohup: les entrées sont ignorées
+Searching for folders containing .avi files in /crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVe/Allocentric_task/ /crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVi/Allocentric_task/...
+Found folder: /crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVe/Allocentric_task/Probe/2026_12_12/Cheeseboard/11_09_52/My_V4_Miniscope
+TVe
+Probe
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/holoviews/__init__.py:81: FutureWarning: param.version.Version has been deprecated and will be removed in a future version.
+  __version__ = str(param.version.Version(fpath=__file__, archive_commit="$Format:%h$",
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/param/version.py:200: FutureWarning: param.version.run_cmd has been deprecated and will be removed in a future version.
+  remotes = run_cmd([cmd, 'remote', '-v'],
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/panel/config.py:35: FutureWarning: param.version.Version has been deprecated and will be removed in a future version.
+  __version__ = str(param.version.Version(
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/param/version.py:200: FutureWarning: param.version.run_cmd has been deprecated and will be removed in a future version.
+  remotes = run_cmd([cmd, 'remote', '-v'],
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/datashader/__init__.py:6: FutureWarning: param.version.Version has been deprecated and will be removed in a future version.
+  __version__ = str(param.version.Version(fpath=__file__, archive_commit="$Format:%h$",
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/param/version.py:200: FutureWarning: param.version.run_cmd has been deprecated and will be removed in a future version.
+  remotes = run_cmd([cmd, 'remote', '-v'],
+/home/thea.michel/minian/
+loading 10 videos in folder /mnt/data/TheaM_minian/TVe/Probe
+constructing chunks
+computing max projections
+calculating local maximum
+selecting seeds
+computing peak-noise ratio
+selecting seeds
+performing KS test
+computing distance
+computing correlations
+pixel recompute ratio: 0.8282122905027933
+computing correlations
+merging seeds
+optimizing computation graph
+pixel recompute ratio: 1.0
+computing correlations
+building spatial matrix
+computing spatial overlap
+computing temporal correlation
+pixel recompute ratio: 0.3237410071942446
+computing correlations
+labeling units to be merged
+merging units
+estimating penalty parameter
+computing subsetting matrix
+fitting spatial matrix
+0 out of 276 units dropped
+grouping overlaping units
+updating temporal components
+24 out of 276 units dropped
+computing spatial overlap
+computing temporal correlation
+pixel recompute ratio: 0.9841269841269841
+computing correlations
+labeling units to be merged
+merging units
+estimating penalty parameter
+computing subsetting matrix
+fitting spatial matrix
+50 out of 155 units dropped
+grouping overlaping units
+updating temporal components
+17 out of 105 units dropped
+Execution time: 00:08:04
+Found folder: /crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVe/Allocentric_task/Probe/2026_12_12/SleepBefore/09_48_18/My_V4_Miniscope
+TVe
+Probe
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/holoviews/__init__.py:81: FutureWarning: param.version.Version has been deprecated and will be removed in a future version.
+  __version__ = str(param.version.Version(fpath=__file__, archive_commit="$Format:%h$",
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/param/version.py:200: FutureWarning: param.version.run_cmd has been deprecated and will be removed in a future version.
+  remotes = run_cmd([cmd, 'remote', '-v'],
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/panel/config.py:35: FutureWarning: param.version.Version has been deprecated and will be removed in a future version.
+  __version__ = str(param.version.Version(
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/param/version.py:200: FutureWarning: param.version.run_cmd has been deprecated and will be removed in a future version.
+  remotes = run_cmd([cmd, 'remote', '-v'],
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/datashader/__init__.py:6: FutureWarning: param.version.Version has been deprecated and will be removed in a future version.
+  __version__ = str(param.version.Version(fpath=__file__, archive_commit="$Format:%h$",
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/param/version.py:200: FutureWarning: param.version.run_cmd has been deprecated and will be removed in a future version.
+  remotes = run_cmd([cmd, 'remote', '-v'],
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/distributed/client.py:3162: UserWarning: Sending large graph of size 11.97 MiB.
+This may cause some slowdown.
+Consider scattering data ahead of time and using futures.
+  warnings.warn(
+/home/thea.michel/HayLabAnalysis/venv/lib/python3.11/site-packages/distributed/client.py:3162: UserWarning: Sending large graph of size 12.70 MiB.
+This may cause some slowdown.
+Consider scattering data ahead of time and using futures.
+  warnings.warn(

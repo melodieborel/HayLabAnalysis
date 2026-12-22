@@ -6,17 +6,17 @@
 #(.venv) aurelie.brecier@node14:~/HayLabAnalysis/bash$ ./autoProcessing_minian.sh
 
 # Define the starting directory
-#START_DIR="/crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/OW/Allocentric_task/Training/2025_03_11/Cheeseboard/12_18_41/"#
-#START_DIR="/crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVi/Training/2026_12_08/SleepAfter/13_56_19/"
-START_DIR="/crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVe/Training/2026_12_08/SleepAfter/13_39_38/"
+START_DIRS=("/crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVe/Allocentric_task/"
+            "/crnldata/forgetting/Aurelie/MiniscopeOE_data/L1NDNF_mice/TVi/Allocentric_task/")
 
-echo "Searching for folders containing .avi files in '$START_DIR'..." 
+ 
+echo "Searching for folders containing .avi files in ${START_DIRS[*]}..."
 
 # Adjust Internal Field Separator to handle spaces in folder names
 IFS=$'\n' 
 
 # Loop through all the folders containing .avi files 
-for pathtofolder in $(find "$START_DIR" -type f -name "*.avi" -exec dirname {} \; | sort -u); do
+for pathtofolder in $(find "${START_DIRS[@]}" -type f -name "*.avi" -exec dirname {} \; | sort -u); do
     
     if [[ "$pathtofolder" == *"V4_Miniscope"* &&  "$pathtofolder" != *"Habituation"* && ! -d "$pathtofolder/minian" ]]; then #only process miniscope movies that were not already processed  && "$pathtofolder" == *"Sleep"*
     #if [[ "$pathtofolder" == *"V4_Miniscope"* && ! -d "$pathtofolder/minian" && ! "$pathtofolder" == *"Habituation"*]]; then #only process miniscope movies that were not already processed  && "$pathtofolder" == *"Sleep"*
