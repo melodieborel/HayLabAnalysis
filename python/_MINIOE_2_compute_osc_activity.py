@@ -22,6 +22,7 @@ UDS_FILES = [("UDSS1_MLdetection.csv",  "UDS", "S1"),
              ("UDSPFC_MLdetection.csv", "UDS", "PFC"),
              ("UDSRSC_MLdetection.csv", "UDS", "RSC")]
 drugs = ['baseline']
+EXCLUDED_DATES = {'NV': ['2026_02_16']}   # dates à ignorer, par souris (le comptage des jours commence après)
 
 permuted = 0 # 0 if not permuted / 1 if permuted
 
@@ -343,7 +344,10 @@ def process_file(dpath):
             else:                  
                 continue
             session = session_date + '_' + session_time  
-            if mice == previousmice:
+            if session_date in EXCLUDED_DATES.get(mice, []):   # modification : date exclue, ne compte pas comme un jour
+                print(f"Date exclue : {mice} {session_date} ({session_type}, {session_time})")
+                continue
+            if mice == previousmice:  
                 if session_date == previous_session_date:
                     if session_type == previous_session_type:
                         trial += 1
